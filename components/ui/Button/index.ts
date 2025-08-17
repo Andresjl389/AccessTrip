@@ -1,1 +1,1 @@
-export { default as ThemedButton } from "./Button";
+export { default } from './Button';

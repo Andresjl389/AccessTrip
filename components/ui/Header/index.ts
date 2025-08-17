@@ -1,1 +1,1 @@
-export { default as HeaderComponent } from "./header";
+export { default } from './header';

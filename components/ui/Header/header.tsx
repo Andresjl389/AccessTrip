@@ -1,60 +1,34 @@
-import { ThemedView } from "@/components/ThemedView";
-import { useColorScheme } from "@/hooks/useColorScheme.web";
-import { Image, TouchableOpacity } from "react-native";
+import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import { Text, TouchableOpacity, View } from 'react-native';
+import { styles } from './Header.styles';
 
 interface HeaderProps {
-  isLoggedIn?: boolean;
-  photoUrl?: string;
+  title: string;
+  showBackButton?: boolean;
+  onBackPress?: () => void;
 }
 
-const HeaderComponent = ({ isLoggedIn, photoUrl }: HeaderProps) => {
-  const colorScheme = useColorScheme();
-
+export default function Header({ title, showBackButton = false, onBackPress }: HeaderProps) {
   return (
-    <ThemedView
-      style={{
-        padding: 10,
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "space-between",
-      }}
-    >
-      <TouchableOpacity
-        style={{
-          backgroundColor: "#E9E9E9",
-          borderRadius: 50,
-          padding: 2,
-        }}
-      >
-        {colorScheme === "dark" ? (
-          <Image
-            source={require("../../../assets/images/left-arrow-dark.png")}
-            style={{ width: 40, height: 40 }}
-          />
-        ) : (
-          <Image
-            source={require("../../../assets/images/left-arrow.png")}
-            style={{ width: 40, height: 40 }}
-          />
+    <View style={styles.container}>
+      <View style={styles.content}>
+        {showBackButton && (
+          <TouchableOpacity 
+            style={styles.backButton} 
+            onPress={onBackPress}
+            activeOpacity={0.7}
+          >
+            <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
+          </TouchableOpacity>
         )}
-      </TouchableOpacity>
-      {isLoggedIn && (
-        <TouchableOpacity>
-          {photoUrl ? (
-            <Image
-              source={{ uri: photoUrl }}
-              style={{
-                width: 40,
-                height: 40,
-                marginRight: 20,
-                borderRadius: 20,
-              }}
-            />
-          ) : null}
-        </TouchableOpacity>
-      )}
-    </ThemedView>
+        
+        <Text style={[styles.title, !showBackButton && styles.titleCentered]}>
+          {title}
+        </Text>
+        
+        {showBackButton && <View style={styles.spacer} />}
+      </View>
+    </View>
   );
-};
-
-export default HeaderComponent;
+}

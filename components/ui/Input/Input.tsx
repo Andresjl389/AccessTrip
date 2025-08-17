@@ -1,19 +1,41 @@
-// ThemedInput.tsx
-import { TextInput, TextInputProps } from "react-native";
-import { styles } from "./Input.styles";
+import React, { useState } from 'react';
+import { Text, TextInput, TextInputProps, View } from 'react-native';
+import { styles } from './Input.styles';
 
-interface ThemedInputProps extends TextInputProps {
-  placeholder: string;
+interface InputProps extends TextInputProps {
+  label?: string;
+  error?: string;
 }
 
-const ThemedInput = ({ placeholder, ...rest }: ThemedInputProps) => {
-  return (
-    <TextInput
-      style={styles.input}
-      placeholder={placeholder}
-      {...rest}
-    />
-  );
-};
+export default function Input({ label, error, style, onFocus, onBlur, ...props }: InputProps) {
+  const [isFocused, setIsFocused] = useState(false);
 
-export default ThemedInput;
+  const handleFocus = (e: any) => {
+    setIsFocused(true);
+    onFocus?.(e);
+  };
+
+  const handleBlur = (e: any) => {
+    setIsFocused(false);
+    onBlur?.(e);
+  };
+
+  return (
+    <View style={styles.container}>
+      {label && <Text style={styles.label}>{label}</Text>}
+      <TextInput
+        style={[
+          styles.input, 
+          isFocused && styles.inputFocused,
+          error && styles.inputError,
+          style
+        ]}
+        placeholderTextColor="#999"
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        {...props}
+      />
+      {error && <Text style={styles.errorText}>{error}</Text>}
+    </View>
+  );
+}

@@ -1,26 +1,57 @@
-import { ThemedText } from "@/components/ThemedText";
-import { TouchableOpacity, useColorScheme } from "react-native";
-import { styles } from "./Button.styles";
+import React from 'react';
+import { ActivityIndicator, Text, TextStyle, TouchableOpacity, ViewStyle } from 'react-native';
+import { styles } from './Button.styles';
 
-
-interface ThemedButtonProps {
+interface ButtonProps {
   title: string;
   onPress: () => void;
+  variant?: 'filled' | 'outline';
+  disabled?: boolean;
+  loading?: boolean;
+  style?: ViewStyle;
+  textStyle?: TextStyle;
 }
 
-const ThemedButton = ({ title, onPress }: ThemedButtonProps) => {
-  const colorScheme = useColorScheme();
+export default function Button({ 
+  title, 
+  onPress, 
+  variant = 'filled', 
+  disabled = false, 
+  loading = false,
+  style, 
+  textStyle 
+}: ButtonProps) {
+  const isDisabled = disabled || loading;
 
   return (
     <TouchableOpacity
+      style={[
+        styles.button,
+        variant === 'outline' ? styles.outlineButton : styles.filledButton,
+        isDisabled && styles.disabledButton,
+        style,
+      ]}
       onPress={onPress}
-      style={styles.button}
+      disabled={isDisabled}
+      activeOpacity={0.8}
     >
-      <ThemedText style={{ color: colorScheme === 'dark' ? '#fff' : '#fff' }}>
-        {title}
-      </ThemedText>
+      {loading ? (
+        <ActivityIndicator 
+          size="small" 
+          color={variant === 'outline' ? '#007AFF' : '#FFFFFF'} 
+        />
+      ) : (
+        <Text
+          style={[
+            styles.text,
+            variant === 'outline' ? styles.outlineText : styles.filledText,
+            isDisabled && styles.disabledText,
+            textStyle,
+          ]}
+        >
+          {title}
+        </Text>
+      )}
     </TouchableOpacity>
   );
-};
-
-export default ThemedButton;
+}
